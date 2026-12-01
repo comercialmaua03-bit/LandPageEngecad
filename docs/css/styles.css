@@ -231,7 +231,7 @@ ul {
   color: var(--color-dark);
 }
 
-.nav-links a::after {
+.nav-links a:not(.btn-cta)::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -242,17 +242,30 @@ ul {
   transition: width var(--transition-base);
 }
 
-.nav-links a:hover::after,
-.nav-links a.active::after {
+.nav-links a:not(.btn-cta):hover::after,
+.nav-links a:not(.btn-cta).active::after {
   width: 100%;
 }
 
-.nav-links a:hover {
+.nav-links a:not(.btn-cta):hover,
+.nav-links a:not(.btn-cta).active {
   color: var(--color-primary-light);
 }
 
-.header.scrolled .nav-links a:hover {
+.header.scrolled .nav-links a:not(.btn-cta):hover,
+.header.scrolled .nav-links a:not(.btn-cta).active {
   color: var(--color-primary);
+}
+
+/* Remove a caixa preta ao clicar com o mouse, mantendo foco apenas no teclado (Tab) */
+.nav-links a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.nav-links a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .btn-cta {
@@ -831,59 +844,6 @@ ul {
 
 .contact-detail-text a:hover {
   color: var(--color-primary);
-}
-
-/* Contact form */
-.contact-form {
-  margin-top: 28px;
-  padding-top: 28px;
-  border-top: 1px solid var(--color-gray-300);
-}
-
-.contact-form h4 {
-  font-size: 1.05rem;
-  margin-bottom: 18px;
-  font-weight: 600;
-}
-
-.form-group {
-  margin-bottom: 14px;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 13px 16px;
-  border: 1.5px solid var(--color-gray-300);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  color: var(--color-dark);
-  background: var(--color-gray-100);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-  outline: none;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(59, 88, 66, 0.15);
-  background: var(--color-white);
-}
-
-.form-group textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: var(--color-gray-500);
-}
-
-.contact-form .btn-primary {
-  width: 100%;
-  justify-content: center;
 }
 
 /* ---------- Footer ---------- */

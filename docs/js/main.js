@@ -152,26 +152,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Active Nav Link on Scroll ---------- */
   const sections = document.querySelectorAll('section[id]');
-  const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+  const navItems = document.querySelectorAll('.nav-links a[href^="#"]:not(.btn-cta)');
 
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navItems.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + id) {
-            link.classList.add('active');
-          }
-        });
+  function setActiveLink(id) {
+    navItems.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+    });
+  }
+
+  function updateActiveNavOnScroll() {
+    const headerHeight = header.offsetHeight || 80;
+    const scrollPosition = window.scrollY + headerHeight + 120;
+
+    let currentSectionId = sections[0]?.id;
+
+    sections.forEach(section => {
+      if (scrollPosition >= section.offsetTop) {
+        currentSectionId = section.id;
       }
     });
-  }, {
-    threshold: 0.3,
-    rootMargin: '-80px 0px -40% 0px'
-  });
 
-  sections.forEach(section => sectionObserver.observe(section));
+    if (currentSectionId) {
+      setActiveLink(currentSectionId);
+    }
+  }
+
+  window.addEventListener('scroll', updateActiveNavOnScroll, { passive: true });
+  updateActiveNavOnScroll();
 
   /* ---------- Smooth scroll for anchor links ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -181,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
+        setActiveLink(targetId.slice(1));
         const headerHeight = header.offsetHeight;
         const targetPos = targetEl.offsetTop - headerHeight;
         window.scrollTo({
@@ -190,41 +198,5 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-
-  /* ---------- Contact Form Handler ---------- */
-  const contactForm = document.getElementById('contact-form');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const formData = new FormData(contactForm);
-      const data = Object.fromEntries(formData.entries());
-
-      // Basic validation
-      if (!data.name || !data.phone || !data.message) {
-        alert('Por favor, preencha todos os campos.');
-        return;
-      }
-
-      // Simulate form submission
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Enviando...';
-      submitBtn.disabled = true;
-
-      setTimeout(() => {
-        submitBtn.textContent = 'Mensagem Enviada! ✓';
-        submitBtn.style.background = 'var(--color-secondary)';
-        contactForm.reset();
-
-        setTimeout(() => {
-          submitBtn.textContent = originalText;
-          submitBtn.style.background = '';
-          submitBtn.disabled = false;
-        }, 3000);
-      }, 1200);
-    });
-  }
 
 });
