@@ -23,8 +23,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
 
-  if (menuToggle) {
+  if (menuToggle && navLinks) {
+    function closeMobileMenu(animate = true) {
+      if (animate) {
+        navLinks.classList.add('is-animating');
+      } else {
+        navLinks.classList.remove('is-animating');
+      }
+      menuToggle.classList.remove('active');
+      navLinks.classList.remove('open');
+      header.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
     menuToggle.addEventListener('click', () => {
+      navLinks.classList.add('is-animating');
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.classList.toggle('active', isOpen);
       header.classList.toggle('menu-open', isOpen);
@@ -32,15 +46,24 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = isOpen ? 'hidden' : '';
     });
 
+    navLinks.addEventListener('transitionend', (e) => {
+      if (e.target === navLinks && e.propertyName === 'transform' && !navLinks.classList.contains('open')) {
+        navLinks.classList.remove('is-animating');
+      }
+    });
+
     // Close menu on link click
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        menuToggle.classList.remove('active');
-        navLinks.classList.remove('open');
-        header.classList.remove('menu-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        closeMobileMenu(window.innerWidth <= 768);
       });
+    });
+
+    // Reset mobile menu state when resizing back to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        closeMobileMenu(false);
+      }
     });
   }
 

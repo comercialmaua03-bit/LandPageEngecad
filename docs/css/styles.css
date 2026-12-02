@@ -1009,11 +1009,22 @@ ul {
     justify-content: center;
     gap: 28px;
     transform: translateX(100%);
-    transition: transform var(--transition-base);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .nav-links.is-animating {
+    transition: transform var(--transition-base), visibility 0s linear var(--transition-base);
   }
 
   .nav-links.open {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-links.is-animating.open {
+    transition: transform var(--transition-base), visibility 0s linear 0s;
   }
 
   .nav-links a {
